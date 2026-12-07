@@ -5,7 +5,5 @@
 .gitattributes export-ignore
 .gitignore export-ignore
 .typos.toml export-ignore
-composer.json export-ignore
 composer.lock export-ignore
-LICENSE export-ignore
 phpcs-ruleset.xml export-ignore
