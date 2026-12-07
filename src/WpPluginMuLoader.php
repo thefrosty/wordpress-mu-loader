@@ -151,7 +151,7 @@ class WpPluginMuLoader
     /**
      * Filters the 'active_plugins' option, INCLUDING plugins loaded as MU plugins.
      * @param array $plugins List of active plugin base names.
-     * @since 2.0.0
+     * @since 1.0.1
      */
     public function includeActivePlugins(array $plugins): void
     {
@@ -272,7 +272,7 @@ class WpPluginMuLoader
         ?>
         <script type="text/javascript">
           (function () {
-            const plugins = JSON.parse('<?php echo wp_json_encode(array_values($this->plugins)); ?>')
+            const plugins = <?php echo wp_json_encode(array_values($this->plugins)); ?>
 
             plugins.forEach(function (plugin) {
               const rows = document.querySelectorAll('tr[data-plugin="' + plugin + '"]')
@@ -363,12 +363,12 @@ class WpPluginMuLoader
      */
     public function ajaxCallback(): void
     {
-        $plugin = wp_unslash(filter_input(INPUT_POST, 'basename'));
+        $plugin = (string)wp_unslash(filter_input(INPUT_POST, 'basename'));
         $file = WP_PLUGIN_DIR . DIRECTORY_SEPARATOR . $plugin;
 
         check_ajax_referer(self::AJAX_ACTION_PREFIX . 'deactivate_' . $plugin);
 
-        if (!file_exists($file)) {
+        if (validate_file($plugin) !== 0 || !file_exists($file)) {
             wp_die('0');
         }
 
