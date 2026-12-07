@@ -3,7 +3,7 @@
 ## Installation
 
 ```bash
-composer require thefrosty/wordpress-mu-loader:^1.1
+composer require thefrosty/wordpress-mu-loader:^1.2
 ```
 
 Loads regular plugins from the plugins' directory as "must-use plugins", enforcing their activity 
@@ -28,7 +28,7 @@ including preventing activation/deactivation/deletion of those plugins as regula
 * A plugin basename consists of the plugin directory name, a trailing slash, and the plugin main file name, for
 example wordpress-seo/wp-seo.php, jetpack/jetpack.php, or woocommerce/woocommerce.php.
 * Alternatively, if you don't want to tweak the code of the function itself, you can also access the loader from the
-outside: Retrieve the instance via wp_plugin_mu_loader() and then call its load_plugin() method, passing a single plugin
+outside: Retrieve the instance via wp_plugin_mu_loader() and then call its `loadPlugin()` method, passing a single plugin
 basename string to it.
 
 #### Example
@@ -85,7 +85,7 @@ add_action('muplugins_loaded', static function (): void {
     ) {
         require_once WPMU_PLUGIN_DIR . '/wordpress-mu-loader/wp-plugin-mu-loader.php';
     }
-    $loader = wp_plugin_mu_loader()
+    $loader = wp_plugin_mu_loader();
     $plugins = getRequiredPlugins();
     array_walk($plugins, static function (string $plugin_basename) use ($loader): void {
         try {
