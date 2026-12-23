@@ -207,7 +207,7 @@ class WpPluginMuLoader
             case 'activate_plugin':
             case 'deactivate_plugin':
             case 'delete_plugin':
-                if (in_array($args[0], $this->plugins, true)) {
+                if (in_array($args[0] ?? null, $this->plugins, true)) {
                     $caps[] = 'do_not_allow';
                 }
                 break;
@@ -218,7 +218,7 @@ class WpPluginMuLoader
              */
             case 'delete_plugins':
                 if (isset($_REQUEST['checked'])) { // phpcs:ignore
-                    $plugins = wp_unslash($_REQUEST['checked']); // phpcs:ignore
+                    $plugins = (array)wp_unslash($_REQUEST['checked']); // phpcs:ignore
                     if (array_intersect($plugins, $this->plugins)) {
                         $caps[] = 'do_not_allow';
                     }
@@ -299,12 +299,12 @@ class WpPluginMuLoader
         }
 
         if (is_multisite()) {
-            $this->cache = get_network_option(null, self::CACHE_OPTION_NAME, []);
+            $this->cache = (array)get_network_option(null, self::CACHE_OPTION_NAME, []);
 
             return $this->cache;
         }
 
-        $this->cache = get_option(self::CACHE_OPTION_NAME, []);
+        $this->cache = (array)get_option(self::CACHE_OPTION_NAME, []);
 
         return $this->cache;
     }
@@ -451,7 +451,7 @@ class WpPluginMuLoader
             $result = get_network_option(null, 'active_sitewide_plugins', []);
             add_filter('site_option_active_sitewide_plugins', [$this, 'filterNetworkActivePlugins'], 0);
 
-            return array_keys($result);
+            return array_keys((array)$result);
         }
 
         remove_filter('option_active_plugins', [$this, 'filterActivePlugins'], 0);
